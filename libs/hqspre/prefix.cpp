@@ -87,9 +87,13 @@ DQBFPrefix::intersectDependencies(const Variable var1, const Variable var2)
         return;
     }
 
+    // Variables in the RMB have an empty _dependencies set (they implicitly
+    // depend on all universals), so use getDependencies() here.
+    const auto&        deps1 = getDependencies(var1);
+    const auto&        deps2 = getDependencies(var2);
     std::set<Variable> new_deps;
-    std::set_intersection(_dependencies[var1].cbegin(), _dependencies[var1].cend(), _dependencies[var2].cbegin(),
-                          _dependencies[var2].cend(), std::inserter(new_deps, new_deps.end()));
+    std::set_intersection(deps1.cbegin(), deps1.cend(), deps2.cbegin(), deps2.cend(),
+                          std::inserter(new_deps, new_deps.end()));
     setDependencies(var1, std::move(new_deps));
 }
 
@@ -133,9 +137,13 @@ DQBFPrefix::uniteDependencies(const Variable var1, const Variable var2)
         return;
     }
 
+    // Variables in the RMB have an empty _dependencies set (they implicitly
+    // depend on all universals), so use getDependencies() here.
+    const auto&        deps1 = getDependencies(var1);
+    const auto&        deps2 = getDependencies(var2);
     std::set<Variable> new_deps;
-    std::set_union(_dependencies[var1].cbegin(), _dependencies[var1].cend(), _dependencies[var2].cbegin(),
-                   _dependencies[var2].cend(), std::inserter(new_deps, new_deps.end()));
+    std::set_union(deps1.cbegin(), deps1.cend(), deps2.cbegin(), deps2.cend(),
+                   std::inserter(new_deps, new_deps.end()));
     setDependencies(var1, std::move(new_deps));
 }
 

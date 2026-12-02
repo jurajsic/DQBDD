@@ -17,3 +17,6 @@ timer.cpp
 main.cpp (not used for DQBDD)
   - fixed a bug with the default value of pure_sat_timeout
   - fixed description of impl_chains
+
+prefix.cpp
+  - fixed DQBFPrefix::intersectDependencies and DQBFPrefix::uniteDependencies: they read _dependencies[var] directly, which is empty for variables in the RMB (that depend on all universals); now they use getDependencies(). Before, equivalence reasoning in replaceSCC could drop all dependencies of an RMB representative, which made SAT instances UNSAT (e.g. ramsey_general/R_3_3_04_sat.dqdimacs)
