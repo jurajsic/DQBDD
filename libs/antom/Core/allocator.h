@@ -21,6 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 #define ANTOM_ALLOCATOR_H_
 
 #include <errno.h>
+#include <cstdint>
 
 namespace antom {
 

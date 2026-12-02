@@ -21,6 +21,7 @@
 #include "bool_vector.hpp"
 
 #include <cstring>
+#include <limits>
 #include <ostream>
 
 #include "auxil.hpp"

@@ -22,6 +22,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 #define ANTOM_SOFTCLAUSE_H_
 
 #include <vector>
+#include <cstdint>
 
 namespace antom
 {
